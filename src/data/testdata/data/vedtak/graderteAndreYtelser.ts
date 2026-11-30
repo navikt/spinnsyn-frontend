@@ -84,6 +84,7 @@ export const vedtakMedGraderteAndreYtelser: RSVedtakWrapper = {
                 sykdomsgradFørFordeling: 100,
                 sykdomsgrad: 60,
                 arbeidsgrad: 0,
+                tattFra: 'SYKDOM',
             },
             {
                 fom: '2021-02-15',
@@ -95,6 +96,7 @@ export const vedtakMedGraderteAndreYtelser: RSVedtakWrapper = {
                 sykdomsgradFørFordeling: 100,
                 sykdomsgrad: 50,
                 arbeidsgrad: 0,
+                tattFra: 'SYKDOM',
             },
         ],
     },

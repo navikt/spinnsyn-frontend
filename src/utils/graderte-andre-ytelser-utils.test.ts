@@ -13,6 +13,7 @@ describe('lagTekstForGradertYtelsePeriode', () => {
             sykdomsgradFørFordeling: 100,
             sykdomsgrad: 60,
             arbeidsgrad: 0,
+            tattFra: 'SYKDOM',
         }
 
         expect(lagTekstForGradertYtelsePeriode(periode)).toBe(
@@ -31,6 +32,7 @@ describe('lagTekstForGradertYtelsePeriode', () => {
             sykdomsgradFørFordeling: 80,
             sykdomsgrad: 50,
             arbeidsgrad: 20,
+            tattFra: 'BEGGE',
         }
 
         expect(lagTekstForGradertYtelsePeriode(periode)).toBe(
