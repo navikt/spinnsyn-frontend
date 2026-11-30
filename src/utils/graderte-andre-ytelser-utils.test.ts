@@ -16,7 +16,7 @@ describe('lagTekstForGradertYtelsePeriode', () => {
         }
 
         expect(lagTekstForGradertYtelsePeriode(periode)).toBe(
-            '3. – 9. januar 2024: Du er 100 % sykmeldt og får 40 % foreldrepenger. Du får utbetalt 60 % i sykepenger.',
+            '3. – 9. januar 2024: Du er 100 % sykmeldt og får 40 % foreldrepenger. Det blir utbetalt 60 % i sykepenger.',
         )
     })
 
@@ -34,7 +34,7 @@ describe('lagTekstForGradertYtelsePeriode', () => {
         }
 
         expect(lagTekstForGradertYtelsePeriode(periode)).toBe(
-            '15. januar 2024: Du er 80 % sykmeldt og får 20 % foreldrepenger og 10 % omsorgspenger. Du får utbetalt 50 % i sykepenger.',
+            '15. januar 2024: Du er 80 % sykmeldt og får 20 % foreldrepenger og 10 % omsorgspenger. Det blir utbetalt 50 % i sykepenger.',
         )
     })
 })

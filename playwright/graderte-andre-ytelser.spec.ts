@@ -6,9 +6,9 @@ import { visBeregningRegion } from './utils/hjelpefunksjoner'
 const intro =
     'Du får også andre ytelser fra Nav noen av de samme dagene som du er sykmeldt. Sykepengene og de andre ytelsene skal til sammen kompensere for inntekten du taper når du ikke jobber. Derfor har vi tatt hensyn til de andre ytelsene når vi har regnet ut sykepengene dine disse dagene:'
 const periodeMedForeldrepenger =
-    '18. januar – 10. februar 2021: Du er 100 % sykmeldt og får 40 % foreldrepenger. Du får utbetalt 60 % i sykepenger.'
+    '18. januar – 10. februar 2021: Du er 100 % sykmeldt og får 40 % foreldrepenger. Det blir utbetalt 60 % i sykepenger.'
 const periodeMedPleiepengerOgOmsorgspenger =
-    '15. – 17. februar 2021: Du er 100 % sykmeldt og får 30 % pleiepenger og 20 % omsorgspenger. Du får utbetalt 50 % i sykepenger.'
+    '15. – 17. februar 2021: Du er 100 % sykmeldt og får 30 % pleiepenger og 20 % omsorgspenger. Det blir utbetalt 50 % i sykepenger.'
 
 test.describe('Graderte andre ytelser', () => {
     test('viser periodene som overlapper hver dagliste', async ({ page }) => {

@@ -35,5 +35,5 @@ export const lagTekstForGradertYtelsePeriode = (periode: GraderteAndreYtelserPer
             ? tilLesbarDatoMedArstall(periode.fom)
             : tilLesbarPeriodeMedArstall(periode.fom, periode.tom)
 
-    return `${periodeTekst}: Du er ${sykdomsgradFørFordeling} % sykmeldt og får ${formaterYtelserListe(periode.ytelser)}. Du får utbetalt ${sykdomsgradEtterFordeling} % i sykepenger.`
+    return `${periodeTekst}: Du er ${sykdomsgradFørFordeling} % sykmeldt og får ${formaterYtelserListe(periode.ytelser)}. Det blir utbetalt ${sykdomsgradEtterFordeling} % i sykepenger.`
 }
