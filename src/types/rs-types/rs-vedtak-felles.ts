@@ -68,6 +68,7 @@ export interface GraderteAndreYtelserPeriode {
     sykdomsgradFørFordeling: number
     sykdomsgrad: number
     arbeidsgrad: number
+    tattFra: string
 }
 
 export interface YtelseMedGrad {
