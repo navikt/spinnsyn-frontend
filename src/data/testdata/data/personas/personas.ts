@@ -34,6 +34,7 @@ import { innvilgelseVedtak } from '../vedtak/delvisInnvilgelse'
 import { revurderingVedtak } from '../vedtak/revurdering'
 import { kombinertDirekteOgRefusjonDelvisInnvilget } from '../vedtak/kombinertDelvis'
 import { arbeidstakerArbeidsgiverperiodeOgHelg } from '../vedtak/arbeidstakerArbeidsgiverperiodeOgHelg'
+import { vedtakMedGraderteAndreYtelser } from '../vedtak/graderteAndreYtelser'
 
 import { iKategori, Scenario, Scenariokategori, tilDemovedtak } from './scenario'
 
@@ -50,6 +51,7 @@ export const etVedtakFlereArbeidsgivere: Persona = {
 const arbeidstakerScenarioer: Scenario[] = [
     ['utbetaling', 'Det meste', vedtakMedDetMeste],
     ['utbetaling', 'Gradert 40 %', vedtakMed40Grad],
+    ['utbetaling', 'Graderte andre ytelser i flere perioder', vedtakMedGraderteAndreYtelser],
     ['utbetaling', 'Kun utbetaling til sykmeldt', kunDirekte],
     ['utbetaling', 'Både refusjon og brukerutbetaling', kombinertDirekteOgRefusjon],
     ['utbetaling', 'Refusjon til arbeidsgiver og ansatt to steder', vedtakMedFlereArbeidsgivere],
