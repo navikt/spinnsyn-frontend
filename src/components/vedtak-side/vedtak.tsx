@@ -59,6 +59,7 @@ const Vedtak = ({ vedtak, alleVedtak }: VedtakProps) => {
     const erRefusjon = vedtak.sykepengebelopArbeidsgiver > 0
     const harIngenUtbetaling = vedtak.sykepengebelopArbeidsgiver === 0 && vedtak.sykepengebelopSykmeldt === 0
     const harAvvisteDager = avvisteDager.length > 0
+    const harGraderteAndreYtelser = (vedtak.vedtak.graderteAndreYtelser ?? []).length > 0
     const erDelvisInnvilget = hentBegrunnelse(vedtak, 'DelvisInnvilgelse') !== undefined
     const flexjarToggle = useToggle('flexjar-spinnsyn-frontend')
     const flexjarPohelseHelsemetrikkToggle = useToggle('flexjar-spinnsyn-pohelse-helsemetrikk')
@@ -130,6 +131,7 @@ const Vedtak = ({ vedtak, alleVedtak }: VedtakProps) => {
                     erDirekteutbetaling={erDirekteutbetaling}
                     erRefusjon={erRefusjon}
                     harAvvisteDager={harAvvisteDager}
+                    harGraderteAndreYtelser={harGraderteAndreYtelser}
                     annullert={vedtak.annullert}
                     erRevurdert={vedtak.revurdert}
                     erRevurdering={nyesteRevurdering}
@@ -141,6 +143,7 @@ const Vedtak = ({ vedtak, alleVedtak }: VedtakProps) => {
                     erDirekteutbetaling={erDirekteutbetaling}
                     erRefusjon={erRefusjon}
                     harAvvisteDager={harAvvisteDager}
+                    harGraderteAndreYtelser={harGraderteAndreYtelser}
                     annullert={vedtak.annullert}
                     revurdert={vedtak.revurdert}
                 />
