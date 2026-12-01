@@ -124,7 +124,7 @@ const Vedtak = ({ vedtak, alleVedtak }: VedtakProps) => {
             <Behandling vedtak={vedtak.vedtak} />
             {!annullertEllerRevurdert && <SporsmalEllerFeil vedtak={vedtak} />}
             {!annullertEllerRevurdert && <Uenig vedtak={vedtak} />}
-            <Innsyn />
+            {!annullertEllerRevurdert && <Innsyn />}
             {flexjarToggle.enabled && (
                 <FlexjarVarSidenNyttig
                     erDirekteutbetaling={erDirekteutbetaling}
