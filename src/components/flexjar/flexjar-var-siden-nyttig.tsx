@@ -41,6 +41,7 @@ export const FlexjarVarSidenNyttig = ({
     erDirekteutbetaling,
     erRefusjon,
     harAvvisteDager,
+    harGraderteAndreYtelser,
     annullert,
     erRevurdert,
     erRevurdering,
@@ -49,6 +50,7 @@ export const FlexjarVarSidenNyttig = ({
     erRefusjon: boolean
     erDirekteutbetaling: boolean
     harAvvisteDager: boolean
+    harGraderteAndreYtelser: boolean
     annullert: boolean
     erRevurdert: boolean
     erRevurdering: boolean
@@ -85,6 +87,7 @@ export const FlexjarVarSidenNyttig = ({
     const feedbackProps: Record<string, string | undefined | boolean> = {
         erRefusjon,
         harAvvisteDager,
+        harGraderteAndreYtelser,
         erDirekteutbetaling,
         annullert,
         revurdert: erRevurdert,

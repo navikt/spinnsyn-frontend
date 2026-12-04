@@ -6,12 +6,14 @@ export const FlexjarPohelseHelsemetrikk = ({
     erDirekteutbetaling,
     erRefusjon,
     harAvvisteDager,
+    harGraderteAndreYtelser,
     annullert,
     revurdert,
 }: {
     erRefusjon: boolean
     erDirekteutbetaling: boolean
     harAvvisteDager: boolean
+    harGraderteAndreYtelser: boolean
     annullert: boolean
     revurdert: boolean
 }) => {
@@ -32,6 +34,7 @@ export const FlexjarPohelseHelsemetrikk = ({
             feedbackProps={{
                 erRefusjon,
                 harAvvisteDager,
+                harGraderteAndreYtelser,
                 erDirekteutbetaling,
                 annullert,
                 revurdert,
