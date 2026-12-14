@@ -1,10 +1,13 @@
-import { Accordion, BodyLong, BodyShort, Heading, Link } from '@navikt/ds-react'
+import { Accordion, BodyLong, BodyShort, Heading, Link, List } from '@navikt/ds-react'
 import React, { useContext, useState } from 'react'
+import { isWithinInterval } from 'date-fns'
 
 import DagTabell from '../../../dager/dag-tabell'
 import DagBeskrivelse from '../../../dager/dag-beskrivelse'
 import { ArkiveringContext } from '../../../../context/arkivering-context'
-import { RSDag, RSVedtakWrapper } from '../../../../types/rs-types/rs-vedtak-felles'
+import { GraderteAndreYtelserPeriode, RSDag, RSVedtakWrapper } from '../../../../types/rs-types/rs-vedtak-felles'
+import { lagTekstForGradertYtelsePeriode } from '../../../../utils/graderte-andre-ytelser-utils'
+import { toDate } from '../../../../utils/dato-utils'
 import { dagErAvvist } from '../../vedtak'
 import { logEvent } from '../../../umami/umami'
 import { useScrollTilElement } from '../../../../hooks/useScrollTilElement'
@@ -27,6 +30,7 @@ export const AlleSykepengerPerDag = ({ vedtak, setParentApne }: AlleSykepengerPe
                         tittel="Sykepenger per dag til arbeidsgiver"
                         dager={vedtak.daglisteArbeidsgiver}
                         ingenNyArbeidsgiverperiode={ingenNyArbeidsgiverperiode}
+                        graderteAndreYtelser={vedtak.vedtak.graderteAndreYtelser}
                         scrollElementId="sykepenger-per-dag-arbeidsgiver"
                         setForelderElementApen={setParentApne}
                     />
@@ -34,6 +38,7 @@ export const AlleSykepengerPerDag = ({ vedtak, setParentApne }: AlleSykepengerPe
                         tittel="Sykepenger per dag til deg"
                         dager={vedtak.daglisteSykmeldt}
                         ingenNyArbeidsgiverperiode={ingenNyArbeidsgiverperiode}
+                        graderteAndreYtelser={vedtak.vedtak.graderteAndreYtelser}
                         scrollElementId="sykepenger-per-dag"
                         setForelderElementApen={setParentApne}
                     />
@@ -43,6 +48,7 @@ export const AlleSykepengerPerDag = ({ vedtak, setParentApne }: AlleSykepengerPe
                     tittel="Sykepenger per dag til arbeidsgiver"
                     dager={vedtak.daglisteArbeidsgiver}
                     ingenNyArbeidsgiverperiode={ingenNyArbeidsgiverperiode}
+                    graderteAndreYtelser={vedtak.vedtak.graderteAndreYtelser}
                     scrollElementId="sykepenger-per-dag-arbeidsgiver"
                     setForelderElementApen={setParentApne}
                 />
@@ -51,6 +57,7 @@ export const AlleSykepengerPerDag = ({ vedtak, setParentApne }: AlleSykepengerPe
                     tittel="Dine sykepenger per dag"
                     dager={vedtak.daglisteSykmeldt}
                     ingenNyArbeidsgiverperiode={ingenNyArbeidsgiverperiode}
+                    graderteAndreYtelser={vedtak.vedtak.graderteAndreYtelser}
                     scrollElementId="sykepenger-per-dag"
                     setForelderElementApen={setParentApne}
                 />
@@ -63,6 +70,7 @@ type SykepengerPerDagProps = {
     dager: RSDag[]
     tittel: string
     ingenNyArbeidsgiverperiode: boolean
+    graderteAndreYtelser?: GraderteAndreYtelserPeriode[]
     scrollElementId: string
     setForelderElementApen?: (apne: boolean) => void
 }
@@ -71,6 +79,7 @@ export const SykepengerPerDag = ({
     tittel,
     dager,
     ingenNyArbeidsgiverperiode,
+    graderteAndreYtelser = [],
     scrollElementId,
     setForelderElementApen,
 }: SykepengerPerDagProps) => {
@@ -80,6 +89,13 @@ export const SykepengerPerDag = ({
 
     if (dager.length == 0) return null
     const harAvvisteDager = dager.some((dag) => dagErAvvist.includes(dag.dagtype))
+    const datoerIDagliste = dager.map((dag) => toDate(dag.dato))
+    const graderteAndreYtelserForDagliste = graderteAndreYtelser.filter((periode) => {
+        if (periode.ytelser.length === 0) return false
+        const periodeIntervall = { start: toDate(periode.fom), end: toDate(periode.tom) }
+        return datoerIDagliste.some((dato) => isWithinInterval(dato, periodeIntervall))
+    })
+    const visGraderteAndreYtelser = graderteAndreYtelserForDagliste.length > 0
 
     return (
         <Accordion.Item
@@ -116,6 +132,23 @@ export const SykepengerPerDag = ({
                         </Link>
                         .
                     </BodyLong>
+                )}
+                {visGraderteAndreYtelser && (
+                    <>
+                        <BodyLong spacing>
+                            Du får også andre ytelser fra Nav noen av de samme dagene som du er sykmeldt. Sykepengene og
+                            de andre ytelsene skal til sammen kompensere for inntekten du taper når du ikke jobber.
+                            Derfor har vi tatt hensyn til de andre ytelsene når vi har regnet ut sykepengene dine disse
+                            dagene:
+                        </BodyLong>
+                        <List as="ul" className="mb-6">
+                            {graderteAndreYtelserForDagliste.map((periode, index) => (
+                                <List.Item key={`${periode.fom}-${periode.tom}-${index}`}>
+                                    {lagTekstForGradertYtelsePeriode(periode)}
+                                </List.Item>
+                            ))}
+                        </List>
+                    </>
                 )}
                 <DagTabell dager={dager} />
                 <DagBeskrivelse dager={dager} />
