@@ -1,0 +1,83 @@
+flowchart LR
+    %% Styling: gjennomsiktige rammer og kontraststerke bokser som fungerer i både mørkt og lyst tema
+    classDef hoved fill:#1f3a5f,stroke:#4da3ff,stroke-width:2px,color:#ffffff
+    classDef hovedTopic fill:#16304d,stroke:#6cb4ff,stroke-width:2px,color:#ffffff
+    classDef brukerNode fill:#1b4332,stroke:#40c057,stroke-width:2.5px,color:#ffffff
+    classDef sekundar fill:#2b2d30,stroke:#6f737a,stroke-width:1px,stroke-dasharray:4 3,color:#d0d4dc
+
+    %% HOVEDFLYT FOR SYKMELDT BRUKER
+    subgraph Hovedflyt["Hovedflyt for sykmeldt bruker"]
+        direction LR
+        Speil["Speil / Spleis"]:::hoved
+        TopicVedtak(["Kafka: tbd.vedtak<br/>VedtakFattet / VedtakAnnullert"]):::hovedTopic
+        TopicUtbetaling(["Kafka: tbd.utbetaling"]):::hovedTopic
+
+        subgraph Backend["spinnsyn-backend"]
+            Listeners["Kafka-lyttere"]:::hoved
+            DB[("PostgreSQL<br/>vedtak_v2, utbetaling<br/>annullering, organisasjon")]:::hoved
+            Cronjob["VedtakStatusJob<br/>Vurderer visning hvert minutt"]:::hoved
+            API["REST API"]:::hoved
+        end
+
+        TopicStatus(["Kafka: flex.vedtak-status<br/>MOTATT / LEST"]):::hovedTopic
+        Brukernotifikasjon["spinnsyn-brukernotifikasjon<br/>Varsel på Min side"]:::hoved
+        FE_Bruker["spinnsyn-frontend<br/>Sluttbruker (ID-porten + TokenX)"]:::hoved
+        Bruker["Sykmeldt bruker<br/>(nav.no/syk/sykepenger)"]:::brukerNode
+
+        Speil ==> TopicVedtak ==> Listeners
+        Speil ==> TopicUtbetaling ==> Listeners
+        Listeners ==> DB
+        DB <==> Cronjob
+        Cronjob ==>|"MOTATT"| TopicStatus
+        TopicStatus ==> Brukernotifikasjon
+        Brukernotifikasjon -.->|"Varsler om nytt vedtak"| Bruker
+        Bruker ==> FE_Bruker
+        FE_Bruker ==>|"GET /api/v3/vedtak<br/>POST /api/v3/vedtak/{id}/les"| API
+        API <==> DB
+        API ==>|"LEST"| TopicStatus
+    end
+
+    %% SEKUNDÆRE FLYTER (samlet utenfor hovedflyten)
+    subgraph Sekundar["Sekundære flyter"]
+        direction LR
+
+        subgraph Stotte["Støttedata og oppslag"]
+            SoknadBackend["sykepengesoknad-backend"]:::sekundar
+            TopicSoknad(["Kafka: flex.sykepengesoknad<br/>Organisasjonsnavn"]):::sekundar
+            PDL["PDL (pdl-api)<br/>Historiske identer"]:::sekundar
+            Kontoregister["sokos-kontoregister-person<br/>Kontonummer"]:::sekundar
+        end
+
+        subgraph AndreFlater["Andre konsumenter"]
+            Saksbehandler["Saksbehandler i Speil"]:::sekundar
+            FE_Saksbehandler["spinnsyn-frontend-saksbehandler<br/>Entra ID OBO"]:::sekundar
+            Tilgangsmaskin["Tilgangsmaskinen"]:::sekundar
+            DittSykefravaer["ditt-sykefravaer"]:::sekundar
+        end
+
+        subgraph Arkiv["Arkivering (PDF)"]
+            Arkivering["spinnsyn-arkivering"]:::sekundar
+            FE_Arkivering["spinnsyn-frontend-arkivering<br/>SSR HTML til PDF"]:::sekundar
+        end
+    end
+
+    %% Sekundære koblinger (stiplede piler)
+    SoknadBackend -.-> TopicSoknad -.-> Listeners
+    API -.-> PDL
+    FE_Bruker -.-> Kontoregister
+
+    Saksbehandler -.-> FE_Saksbehandler
+    FE_Saksbehandler -.->|"GET /api/v1/saksbehandler/vedtak/{id}"| API
+    API -.-> Tilgangsmaskin
+    DittSykefravaer -.->|"GET /api/v3/vedtak"| API
+
+    TopicStatus -..-> Arkivering
+    Arkivering -.-> FE_Arkivering
+    FE_Arkivering -..->|"GET /api/v1/arkivering/vedtak"| API
+
+    style Hovedflyt fill:transparent,stroke:#4da3ff,stroke-width:2px
+    style Backend fill:transparent,stroke:#4da3ff,stroke-width:1px,stroke-dasharray:3 3
+    style Sekundar fill:transparent,stroke:#888888,stroke-width:1px,stroke-dasharray:5 5
+    style Stotte fill:transparent,stroke:#6f737a,stroke-width:1px
+    style AndreFlater fill:transparent,stroke:#6f737a,stroke-width:1px
+    style Arkiv fill:transparent,stroke:#6f737a,stroke-width:1px
