@@ -16,10 +16,14 @@ const saksbehandlerDirectives = {
     'frame-ancestors': ["'none'"],
 }
 
+const skjulLokaltDevOverlay = process.env.NEXT_HIDE_DEV_OVERLAY === 'true'
+
 /**
  * @type {import("next").NextConfig}
  */
 const nextConfig = {
+    devIndicators: skjulLokaltDevOverlay ? false : undefined,
+    experimental: skjulLokaltDevOverlay ? { agentUpgrade: false } : undefined,
     async headers() {
         const directives =
             process.env.NEXT_PUBLIC_SPINNSYN_FRONTEND_SAKSBEHANDLER === 'true' ? saksbehandlerDirectives : appDirectives
