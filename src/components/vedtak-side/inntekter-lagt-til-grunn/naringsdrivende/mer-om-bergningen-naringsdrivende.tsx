@@ -47,28 +47,29 @@ export const MerOmBergningenNargingsdrivende = ({
                 <BodyLong spacing>
                     Inntekten blir justert etter årlige endringer i grunnbeløpet i folketrygden:
                 </BodyLong>
-                <BodyLong className="underline">1. Vi gjør inntektene sammenlignbare</BodyLong>
-                <BodyLong spacing>
-                    <Link href="https://www.nav.no/grunnbelopet">Grunnbeløpet i folketrygden</Link> (G) endrer seg hvert
-                    år. Derfor justerer vi inntekten for hvert år etter grunnbeløpet da du ble sykmeldt.
-                </BodyLong>
-                <BodyLong className="underline">2. Vi tar ikke med hele inntekten</BodyLong>
-                <BodyLong>Hvor mye av inntekten som teller med, avhenger av grunnbeløpet (G):</BodyLong>
-                <List as="ul" className="mb-4">
-                    <List.Item>Inntekt opptil 6 G teller fullt.</List.Item>
-                    <List.Item>Av inntekt mellom 6 og 12 G teller en tredel med.</List.Item>
-                    <List.Item>Inntekt over 12 G teller ikke med.</List.Item>
+                <List as={'ol'} className={'mb-5'}>
+                    <List.Item title={'Vi gjør inntektene sammenlignbare'}>
+                        <Link href="https://www.nav.no/grunnbelopet">Grunnbeløpet i folketrygden</Link> (G) endrer seg
+                        hvert år. Derfor justerer vi inntekten for hvert år etter grunnbeløpet da du ble sykmeldt.
+                    </List.Item>
+                    <List.Item title={'Vi tar ikke med hele inntekten'}>
+                        Hvor mye av inntekten som teller med, avhenger av grunnbeløpet (G):
+                        <List as={'ul'}>
+                            <List.Item>Inntekt opptil 6 G teller fullt.</List.Item>
+                            <List.Item>Av inntekt mellom 6 og 12 G teller en tredel med.</List.Item>
+                            <List.Item>Inntekt over 12 G teller ikke med.</List.Item>
+                        </List>
+                    </List.Item>
+                    <List.Item title={'Vi regner ut gjennomsnittet'}>
+                        Til slutt regner vi ut gjennomsnittet av inntektene etter disse justeringene.
+                    </List.Item>
                 </List>
-                <BodyLong className="underline">3. Vi regner ut gjennomsnittet</BodyLong>
-                <BodyLong spacing>
-                    Til slutt regner vi ut gjennomsnittet av inntektene etter disse justeringene.
-                </BodyLong>
                 <BodyLong spacing>
                     Er sykepengegrunnlaget ditt lavere enn en halv G, vil du ikke ha rett til sykepenger. Er du mellom
                     67 og 70 år, er grensen 2 G.
                 </BodyLong>
                 <BodyLong spacing>
-                    Du kan lese mer om hvordan sykepengegrunnlaget beregnes i
+                    Du kan lese mer om hvordan sykepengegrunnlaget beregnes i{' '}
                     <Link href="https://lovdata.no/nav/folketrygdloven/kap8/%C2%A78-10">folketrygdloven §§ 8-10</Link>{' '}
                     og <Link href="https://lovdata.no/nav/folketrygdloven/kap8/%C2%A78-35">8-35</Link>.
                 </BodyLong>
@@ -79,7 +80,7 @@ export const MerOmBergningenNargingsdrivende = ({
                 <BodyLong spacing>
                     Du kan få sykepenger fra den 17. dagen du er syk, med mindre du har{' '}
                     <Link href="https://www.nav.no/forsikring-sykepenger">forsikring fra Nav</Link>. Da utbetales
-                    sykepengene dine utifra hvilken type forsikring du har. De første 16 dagene teller fra du får en
+                    sykepengene dine ut ifra hvilken type forsikring du har. De første 16 dagene teller fra du får en
                     sykmelding, eller gir beskjed til Nav om at du er syk og ikke kan jobbe.
                 </BodyLong>
                 <BodyLong spacing>
