@@ -33,6 +33,7 @@ export interface RSVedtakFelles {
     saksbehandler?: Saksbehandler
     beslutter?: Saksbehandler
     forsikringsvurdering?: Forsikringsvurdering
+    graderteAndreYtelser?: GraderteAndreYtelserPeriode[]
 }
 
 export interface RSVedtakSelvstendig extends Omit<RSVedtakFelles, 'yrkesaktivitetstype'> {
@@ -58,6 +59,21 @@ export interface RSDag {
     grad: number
     dagtype: RSDagType
     begrunnelser: RSBegrunnelse[]
+}
+
+export interface GraderteAndreYtelserPeriode {
+    fom: string
+    tom: string
+    ytelser: YtelseMedGrad[]
+    sykdomsgradFørFordeling: number
+    sykdomsgrad: number
+    arbeidsgrad: number
+    tattFra: string
+}
+
+export interface YtelseMedGrad {
+    type: string
+    grad: number
 }
 
 interface AndreArbeidsgivere {
