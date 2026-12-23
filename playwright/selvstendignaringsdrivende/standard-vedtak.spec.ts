@@ -35,6 +35,6 @@ test.describe('Selvstendig næringsdrivende - standard vedtak', () => {
                 'Vi bruker vanligvis gjennomsnittet av den pensjonsgivende inntekten din for de siste tre årene før du ble syk for å beregne sykepengegrunnlaget.',
             ),
         ).toBeVisible()
-        await expect(beregningRegion.getByText('1. Vi gjør inntektene sammenlignbare')).toBeVisible()
+        await expect(beregningRegion.getByText('Vi gjør inntektene sammenlignbare')).toBeVisible()
     })
 })
