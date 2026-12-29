@@ -69,7 +69,7 @@ test.describe('Kombinasjonutbetaling', () => {
 
     test('Viser info om utbetaling til arbeidsgiveren', async ({ page }) => {
         await test.step('Sjekk utbetaling til arbeidsgiver', async () => {
-            await expect(page.getByText('Pengene utbetales til arbeidsgiveren din')).toBeVisible()
+            await expect(page.getByText('Nav betaler dette beløpet til arbeidsgiveren din')).toBeVisible()
             await harSynligTittel(page, '4 910 kr Utbetales til Matbutikken AS', 2)
         })
 

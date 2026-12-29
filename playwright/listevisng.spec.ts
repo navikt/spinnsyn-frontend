@@ -7,6 +7,6 @@ test.describe('Tester visning av forside', () => {
         await page.emulateMedia({ reducedMotion: 'reduce' })
 
         await harSynligTittel(page, 'Svar på søknad om sykepenger', 1)
-        await expect(page.getByText('Pengene utbetales til arbeidsgiveren din\n')).toBeVisible()
+        await expect(page.getByText('Nav betaler dette beløpet til arbeidsgiveren din\n')).toBeVisible()
     })
 })

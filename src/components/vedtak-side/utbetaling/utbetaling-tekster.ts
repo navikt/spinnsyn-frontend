@@ -51,12 +51,11 @@ const UtbetalingTekster = {
     'utbetaling.refusjon.periode': 'Periode',
     'utbetaling.refusjon.refunderes': 'Refunderes til',
     'utbetaling.refusjon.orgnr': 'Organisasjonsnummer',
-    'utbetaling.arbeidsgiver.tittel': 'Pengene utbetales til arbeidsgiveren din',
     'utbetaling.refusjon.tittel': 'Pengene utbetales til deg',
     'utbetaling.arbeidsgiver.systemtittel': 'Utbetales til %ARBEIDSGIVER%',
+    'utbetaling.arbeidsgiver.tittel': 'Nav betaler dette beløpet til arbeidsgiveren din',
     'utbetaling.arbeidsgiver.tekst':
-        'Vi har registrert at du får sykepenger fra %ARBEIDSGIVER%, som skal ha pengene tilbake fra Nav. Selv om pengene går til arbeidsgiveren din, er vi forpliktet til å vise deg informasjonen fordi det handler om deg.',
-
+        'Du får sykepenger fra %ARBEIDSGIVER%. Derfor er det Industrifabrikken AS som får dette beløpet tilbake fra Nav.',
     'utbetaling.person.systemtittel': 'sykepenger til deg',
     'utbetaling.person.fra': 'Gjelder sykefravær fra %ARBEIDSGIVER%',
     'utbetaling.person.trekk.heading': 'Beløpet er før skatt, kreditortrekk og tilbakebetalingskrav fra kommunen.',
