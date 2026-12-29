@@ -55,7 +55,7 @@ const UtbetalingTekster = {
     'utbetaling.arbeidsgiver.systemtittel': 'Utbetales til %ARBEIDSGIVER%',
     'utbetaling.arbeidsgiver.tittel': 'Nav betaler dette beløpet til arbeidsgiveren din',
     'utbetaling.arbeidsgiver.tekst':
-        'Du får sykepenger fra %ARBEIDSGIVER%. Derfor er det Industrifabrikken AS som får dette beløpet tilbake fra Nav.',
+        'Du får sykepenger fra %ARBEIDSGIVER%. Derfor er det %ARBEIDSGIVER% som får dette beløpet tilbake fra Nav.',
     'utbetaling.person.systemtittel': 'sykepenger til deg',
     'utbetaling.person.fra': 'Gjelder sykefravær fra %ARBEIDSGIVER%',
     'utbetaling.person.trekk.heading': 'Beløpet er før skatt, kreditortrekk og tilbakebetalingskrav fra kommunen.',
